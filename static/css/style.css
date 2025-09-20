@@ -1,0 +1,159 @@
+/* Variables de Color (Enfocadas en dorado y calidez) */
+:root {
+    --color-fondo-principal: #ffb703;
+    --color-fondo-secundario: #ffd700;
+    --color-tarjeta-borde: #ffdd4a;
+    --color-texto-principal: #1f1403; 
+    --color-texto-secundario: #1f1403; 
+    --color-acento-rosa: #ff69b4; 
+}
+
+/* ---------------------------------- */
+/* 1. Estilos Globales y Fondo Radiante */
+/* ---------------------------------- */
+body {
+    /* Fondo con un degradado de sol suave: amarillo claro en el centro a naranja/púrpura suave en los bordes */
+    background: radial-gradient(circle at center, #fffac7 5%, #ffb703 50%, #8b008b 100%);
+    
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Times New Roman', serif; 
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Evita la barra de desplazamiento horizontal en móviles */
+}
+
+/* Contenedor para centrado robusto */
+.card-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    /* Altura ajustada para que ocupe todo el espacio visible en el móvil */
+    min-height: 100vh; 
+    padding: 20px 0; /* Pequeño padding vertical para que no se pegue a los bordes */
+}
+
+/* ---------------------------------- */
+/* 2. Estilos de la Tarjeta Romántica (Desktop/Tablet) */
+/* ---------------------------------- */
+.romantic-card {
+    /* Tamaño base para pantallas grandes */
+    max-width: 450px; 
+    
+    background: linear-gradient(145deg, #fff8dc, #ffeb99); 
+    border-radius: 30px; 
+    /* Padding para desktop */
+    padding: 80px 40px; 
+    text-align: center;
+    
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), 0 0 30px var(--color-tarjeta-borde); 
+    
+    width: 90%;
+    position: relative; 
+    overflow: hidden; 
+    border: 3px solid var(--color-tarjeta-borde); 
+}
+
+/* ---------------------------------- */
+/* 3. Estilos de la Decoración de Flores (Animación de Rotación) */
+/* ---------------------------------- */
+.flower-decoration {
+    background-image: url('../images/flores-amarillas.webp'); 
+    background-size: contain; 
+    background-repeat: no-repeat;
+    background-position: center;
+    
+    position: absolute; 
+    top: 5%; 
+    left: 5%;
+    width: 90%;
+    height: 90%; 
+    
+    z-index: 1; 
+    pointer-events: none; 
+    
+    /* Animación: Rotación sutil y constante */
+    animation: slow-spin 40s linear infinite;
+}
+
+@keyframes slow-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ---------------------------------- */
+/* 4. Estilos de Contenido Romántico */
+/* ---------------------------------- */
+.romantic-card h1 {
+    /* Tamaño para desktop */
+    font-size: 3em; 
+    
+    color: var(--color-texto-principal); 
+    font-weight: bold;
+    margin-top: 10px; 
+    margin-bottom: 8px;
+    position: relative; 
+    z-index: 2; 
+    text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.5); 
+}
+
+.romantic-card p {
+    /* Tamaño para desktop */
+    font-size: 1.2em; 
+    
+    color: var(--color-texto-secundario);
+    font-family: 'Georgia', serif; 
+    font-style: italic;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-top: 0;
+    margin-bottom: 0; 
+    padding: 0 10px; 
+    position: relative;
+    z-index: 2;
+    /* Mantiene los saltos de línea de <br> */
+    white-space: pre-wrap; 
+}
+
+
+/* ========================================================== */
+/* 5. MEDIA QUERY: OPTIMIZACIÓN PARA TELÉFONOS (Menos de 600px) */
+/* ========================================================== */
+@media screen and (max-width: 600px) {
+    
+    /* Ajuste de la tarjeta en general */
+    .romantic-card {
+        /* Hacemos la tarjeta un poco más compacta en el móvil */
+        max-width: 320px; 
+        padding: 60px 20px; 
+        border-radius: 20px;
+    }
+
+    /* Ajuste del título */
+    .romantic-card h1 {
+        /* Reducimos el tamaño de la fuente para que quepa bien */
+        font-size: 2.2em; 
+        margin-top: 5px;
+    }
+
+    /* Ajuste del mensaje principal */
+    .romantic-card p {
+        /* Reducimos el tamaño de la fuente del mensaje */
+        font-size: 1em; 
+        line-height: 1.4;
+        padding: 0 5px;
+    }
+    
+    /* Ajuste de la decoración floral */
+    .flower-decoration {
+        /* Aseguramos que la flor siga cubriendo el área, aunque la tarjeta sea más pequeña */
+        top: 0; 
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-size: cover; /* Cambiamos a 'cover' si la imagen es un poco grande */
+    }
+}
